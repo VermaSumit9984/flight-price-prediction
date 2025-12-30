@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flight Price Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="card p-4 shadow">
+        <h2 class="text-center mb-4">✈ Flight Price Prediction</h2>
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6"><input type="text" name="airline" class="form-control" placeholder="Airline" required></div>
+                <div class="col-md-6"><input type="text" name="flight" class="form-control" placeholder="Flight No" required></div>
+                <div class="col-md-6"><input type="text" name="source_city" class="form-control" placeholder="Source City" required></div>
+                <div class="col-md-6"><input type="text" name="destination_city" class="form-control" placeholder="Destination City" required></div>
+                <div class="col-md-6"><input type="text" name="departure_time" class="form-control" placeholder="Departure Time (Morning, Evening...)" required></div>
+                <div class="col-md-6"><input type="text" name="arrival_time" class="form-control" placeholder="Arrival Time (Morning, Evening...)" required></div>
+                <div class="col-md-6"><input type="number" name="stops" class="form-control" placeholder="Stops" required></div>
+                <div class="col-md-6"><input type="number" step="0.1" name="duration" class="form-control" placeholder="Duration (hrs)" required></div>
+            </div>
+            <button class="btn btn-primary w-100 mt-4">Predict Price</button>
+        </form>
+
+        {% if prediction is not none %}
+        <div class="alert alert-success text-center mt-4">
+            Predicted Price: <strong>₹{{ prediction }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
